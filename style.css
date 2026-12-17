@@ -1698,3 +1698,125 @@ html {
     margin-top: 8px !important;
   }
 }
+
+
+/* FINAL FIX COVER: cegah teks saling bertumpuk dan pisahkan dari ornamen */
+.cover {
+  min-height: 100svh !important;
+  height: auto !important;
+  padding: 28px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: auto !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+
+.cover-content {
+  display: block !important;
+  flex: 0 1 330px !important;
+  width: min(100%, 330px) !important;
+  max-width: 330px !important;
+  max-height: none !important;
+  margin: auto !important;
+  padding: 22px 20px !important;
+  background: rgba(255, 250, 240, 0.98) !important;
+  border: 1px solid #b58a4b !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 28px rgba(35, 22, 12, .24) !important;
+  text-align: center !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.cover-content > * {
+  position: static !important;
+  display: block;
+  float: none !important;
+  transform: none !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+
+.cover-content .arabic {
+  font-size: 19px !important;
+  line-height: 1.7 !important;
+  margin: 0 0 8px !important;
+  color: #76501f !important;
+}
+
+.cover-content .eyebrow {
+  font-size: 9px !important;
+  line-height: 1.7 !important;
+  letter-spacing: 1.5px !important;
+  margin: 0 0 5px !important;
+  color: #896027 !important;
+}
+
+.cover-content h1 {
+  font-size: clamp(28px, 8vw, 38px) !important;
+  line-height: 1.2 !important;
+  margin: 8px 0 10px !important;
+  color: #59371d !important;
+  overflow-wrap: normal !important;
+}
+
+.cover-content .cover-desc {
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  margin: 0 auto !important;
+  color: #68482d !important;
+}
+
+.cover-content .guest-box {
+  margin: 12px 0 0 !important;
+  padding: 10px 4px !important;
+  border-top: 1px solid #c5a15b66 !important;
+  border-bottom: 1px solid #c5a15b66 !important;
+}
+
+.cover-content .guest-box span {
+  font-size: 10px !important;
+  line-height: 1.6 !important;
+}
+
+.cover-content .guest-box h3 {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  margin: 4px 0 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.cover-content .open-invitation {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 13px auto 0 !important;
+  padding: 12px 18px !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+.cover-content .cover-bottom {
+  font-size: 9px !important;
+  line-height: 1.6 !important;
+  margin: 10px 0 0 !important;
+}
+
+@media (max-height: 620px) {
+  .cover {
+    align-items: flex-start !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .cover-content {
+    padding: 14px 18px !important;
+  }
+  .cover-content .arabic { font-size: 17px !important; }
+  .cover-content h1 { font-size: 27px !important; margin: 5px 0 7px !important; }
+  .cover-content .guest-box { margin-top: 7px !important; padding: 6px 3px !important; }
+  .cover-content .open-invitation { margin-top: 8px !important; }
+}
