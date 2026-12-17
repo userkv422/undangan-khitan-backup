@@ -413,12 +413,12 @@ function openInvitation() {
     playMusic();
 initReveal();
 
-// Diam 1 detik di section paling atas,
+// Diam 0,3 detik di section paling atas,
 // lalu mulai auto-scroll
 setTimeout(() => {
   window.scrollTo(0, 0);
   startAutoScroll();
-}, 500);
+}, 300);
 }, 500);
 }
 
