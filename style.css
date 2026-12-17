@@ -1456,7 +1456,7 @@ html {
     background-color: #f5ecd8 !important;
     background-image: url("./background-wayang.webp") !important;
     background-position: center center !important;
-    background-size: contain !important;
+    background-size: cover !important;
     background-repeat: no-repeat !important;
 }
 
