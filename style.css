@@ -1851,3 +1851,49 @@ html {
   .cover-content > .open-invitation { bottom: 7% !important; }
   .cover-content > .cover-bottom { bottom: 1.5% !important; }
 }
+
+
+/* PENYESUAIAN POSISI TAMU, TOMBOL, MATUR NUWUN, DAN BISMILLAH */
+.cover-content > .arabic {
+  top: 17% !important;
+}
+
+/* Kepada Yth. dinaikkan ke area tangan wayang */
+.cover-content > .guest-box {
+  bottom: 27% !important;
+}
+
+/* Tombol tepat di bawah area nama penerima */
+.cover-content > .open-invitation {
+  bottom: 16% !important;
+}
+
+/* Matur nuwun tepat di bawah tombol */
+.cover-content > .cover-bottom {
+  bottom: 9.5% !important;
+}
+
+@media (max-width: 480px) {
+  .cover-content > .arabic {
+    top: 16% !important;
+  }
+
+  .cover-content > .guest-box {
+    bottom: 27% !important;
+  }
+
+  .cover-content > .open-invitation {
+    bottom: 16% !important;
+  }
+
+  .cover-content > .cover-bottom {
+    bottom: 9.5% !important;
+  }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .arabic { top: 12% !important; }
+  .cover-content > .guest-box { bottom: 25% !important; }
+  .cover-content > .open-invitation { bottom: 15% !important; }
+  .cover-content > .cover-bottom { bottom: 8% !important; }
+}
