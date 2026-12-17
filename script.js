@@ -430,3 +430,48 @@ function initInvitation() {
 }
 
 document.addEventListener("DOMContentLoaded", initInvitation);
+
+
+// 14. COPY BANK ACCOUNT (BCA & BRI)
+async function copyBankAccount(accountNumber, button) {
+  const originalText = "Salin Nomor Rekening";
+  const showResult = (message, success) => {
+    if (button) {
+      button.textContent = message;
+      setTimeout(() => { button.textContent = originalText; }, 2500);
+    }
+    if (!success) {
+      window.prompt("Silakan salin nomor rekening berikut:", accountNumber);
+    }
+  };
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(accountNumber);
+    } else {
+      const field = document.createElement("input");
+      field.type = "text";
+      field.value = accountNumber;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "0";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Browser menolak perintah salin");
+    }
+    showResult("✓ Berhasil Disalin!", true);
+  } catch (error) {
+    showResult("Salin Manual", false);
+  }
+}
+
+document.querySelectorAll("[data-copy-account]").forEach(button => {
+  button.addEventListener("click", () => {
+    copyBankAccount(button.getAttribute("data-copy-account"), button);
+  });
+});
