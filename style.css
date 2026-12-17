@@ -1425,17 +1425,21 @@ html {
         padding: 15px 27px;
     }
 }
-/* BACKGROUND WAYANG MILIK SENDIRI */
+
+/* BACKGROUND WAYANG - FINAL */
 .cover {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    box-sizing: border-box;
 
-    background-color: #f5ecd8 !important;
-    background-image: url("./background-wayang.webp") !important;
-    background-size: 100% 100% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background:
+        #f5ecd8
+        url("./background-wayang.webp")
+        center center / 100% 100% no-repeat !important;
 }
 
 .cover::before,
@@ -1447,23 +1451,6 @@ html {
 .cover-content {
     position: relative;
     z-index: 2;
-}
-.cover {
-    background-color: #f5ecd8 !important;
-}
-/* BACKGROUND WAYANG ASLI - PENGATURAN AKHIR */
-.cover {
-    background-color: #f5ecd8 !important;
-    background-image: url("./background-wayang.webp") !important;
-    background-position: center center !important;
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-}
-
-.cover::before,
-.cover::after {
-    content: none !important;
-    display: none !important;
 }
 
 .cover-frame {
