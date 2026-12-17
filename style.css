@@ -2117,3 +2117,34 @@ html {
     bottom: auto !important;
   }
 }
+
+
+/* POSISIKAN TOMBOL SEJAJAR LUTUT WAYANG, MATUR NUWUN TEPAT DI BAWAHNYA */
+.cover-content > .open-invitation {
+  top: 77% !important;
+  bottom: auto !important;
+}
+.cover-content > .cover-bottom {
+  top: 84% !important;
+  bottom: auto !important;
+}
+@media (max-width: 480px) {
+  .cover-content > .open-invitation {
+    top: 77% !important;
+    bottom: auto !important;
+  }
+  .cover-content > .cover-bottom {
+    top: 84% !important;
+    bottom: auto !important;
+  }
+}
+@media (max-height: 700px) {
+  .cover-content > .open-invitation {
+    top: 77% !important;
+    bottom: auto !important;
+  }
+  .cover-content > .cover-bottom {
+    top: 84% !important;
+    bottom: auto !important;
+  }
+}
