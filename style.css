@@ -1448,8 +1448,6 @@ html {
     position: relative;
     z-index: 2;
 }
-
-/* Hilangkan motif kawung buatan pada halaman cover */
 .cover {
     background-color: #f5ecd8 !important;
 }
