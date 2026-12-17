@@ -1451,3 +1451,21 @@ html {
 .cover {
     background-color: #f5ecd8 !important;
 }
+/* BACKGROUND WAYANG ASLI - PENGATURAN AKHIR */
+.cover {
+    background-color: #f5ecd8 !important;
+    background-image: url("./background-wayang.webp") !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+}
+
+.cover::before,
+.cover::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cover-frame {
+    display: none !important;
+}
