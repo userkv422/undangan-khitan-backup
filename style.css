@@ -1926,3 +1926,24 @@ html {
   .cover-content > .open-invitation { bottom: 17% !important; }
   .cover-content > .cover-bottom { bottom: 12% !important; }
 }
+
+
+/* KOREKSI HALUS POSISI COVER SESUAI MASUKAN TERBARU */
+.cover-content > .arabic { top: 19% !important; }
+.cover-content > .guest-box { bottom: 29% !important; }
+.cover-content > .open-invitation { bottom: 20% !important; }
+.cover-content > .cover-bottom { bottom: 15.5% !important; }
+
+@media (max-width: 480px) {
+  .cover-content > .arabic { top: 18% !important; }
+  .cover-content > .guest-box { bottom: 29% !important; }
+  .cover-content > .open-invitation { bottom: 20% !important; }
+  .cover-content > .cover-bottom { bottom: 15.5% !important; }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .arabic { top: 14% !important; }
+  .cover-content > .guest-box { bottom: 27% !important; }
+  .cover-content > .open-invitation { bottom: 19% !important; }
+  .cover-content > .cover-bottom { bottom: 14% !important; }
+}
