@@ -6,7 +6,7 @@
 // 1. CONFIGURATION
 const CONFIG = {
   namaAnak: "Nadhif Muhammad Restu",
-  namaKeluarga: "Keluarga Bapak Dian Herdianto",
+  namaKeluarga: "Keluarga",
   tanggalAcara: "2027-01-03T10:00:00+07:00",
   tanggalTeks: "Minggu, 03 Januari 2027",
   waktuAcara: "09.00 WIB – Selesai",
