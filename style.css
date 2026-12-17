@@ -2267,3 +2267,16 @@ html {
   .cover-content > .open-invitation { top: 73% !important; bottom: auto !important; }
   .cover-content > .cover-bottom { top: 80% !important; bottom: auto !important; }
 }
+
+
+/* TURUNKAN LAGI 1% SAJA */
+.cover-content > .open-invitation { top: 74% !important; bottom: auto !important; }
+.cover-content > .cover-bottom { top: 81% !important; bottom: auto !important; }
+@media (max-width: 480px) {
+  .cover-content > .open-invitation { top: 74% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 81% !important; bottom: auto !important; }
+}
+@media (max-height: 700px) {
+  .cover-content > .open-invitation { top: 74% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 81% !important; bottom: auto !important; }
+}
