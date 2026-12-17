@@ -2210,3 +2210,22 @@ html {
     bottom: auto !important;
   }
 }
+
+
+/* TURUNKAN TOMBOL DAN MATUR NUWUN 2% */
+.cover-content > .open-invitation {
+  top: 68% !important;
+  bottom: auto !important;
+}
+.cover-content > .cover-bottom {
+  top: 75% !important;
+  bottom: auto !important;
+}
+@media (max-width: 480px) {
+  .cover-content > .open-invitation { top: 68% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 75% !important; bottom: auto !important; }
+}
+@media (max-height: 700px) {
+  .cover-content > .open-invitation { top: 68% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 75% !important; bottom: auto !important; }
+}
