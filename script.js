@@ -247,6 +247,11 @@ let revealObserver;
 function initReveal() {
   const elements = document.querySelectorAll(".reveal");
 
+  // Pastikan bagian pembuka langsung terlihat saat undangan dibuka,
+  // agar motif background tidak tampak sebagai halaman kosong.
+  const firstIntro = document.querySelector(".intro.reveal");
+  if (firstIntro) firstIntro.classList.add("visible");
+
   if (!("IntersectionObserver" in window)) {
     elements.forEach(el => el.classList.add("visible"));
     return;
