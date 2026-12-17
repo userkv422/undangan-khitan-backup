@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261217-20">
+<link rel="stylesheet" href="style.css?v=20261217-21">
 </head>
 
 <body>
@@ -257,8 +257,6 @@
     </section>
 
     <!-- KADO / AMPLOP DIGITAL -->
-<sec
-<!-- KADO / AMPLOP DIGITAL -->
 <section class="section rsvp-section reveal" id="gift-section">
     <h2 class="section-title">Tanda Kasih</h2>
 
@@ -282,7 +280,7 @@
             <button
                 type="button"
                 class="brown-button"
-                onclick="copyBankAccount('1832124367')">
+                data-copy-account="1832124367">
                 Salin Nomor Rekening
             </button>
         </div>
@@ -303,7 +301,7 @@
             <button
                 type="button"
                 class="brown-button"
-                onclick="copyBankAccount('408001049545536')">
+                data-copy-account="408001049545536">
                 Salin Nomor Rekening
             </button>
         </div>
@@ -353,109 +351,7 @@
 
 <script src="script.js"></script>
   
-<style>
-.copy-toast {
-    position: fixed;
-    bottom: 35px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #4b2e1f;
-    color: #fff8e9;
-    padding: 13px 25px;
-    border-radius: 30px;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    opacity: 0;
-    transition: all 0.3s ease;
-    z-index: 9999;
-    pointer-events: none;
-    white-space: nowrap;
-}
 
-.copy-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-</style>
-
-<div id="copy-toast" class="copy-toast">
-    ✓ Berhasil disalin
-</div>
-
-<script>
-
-function copyBankAccount(accountNumber) {
-    const copyFallback = () => {
-        const input = document.createElement("textarea");
-        input.value = accountNumber;
-        input.style.position = "fixed";
-      input.style.opacity = "0";
-document.body.appendChild(input);
-
-input.focus();
-input.select();
-input.setSelectionRange(0, input.value.length);
-      
-        const success = document.execCommand("copy");
-        document.body.removeChild(input);
-
-        return success;
-    };
-
-    const showToast = (message) => {
-        let toast = document.getElementById("copy-toast");
-
-        if (!toast) {
-            toast = document.createElement("div");
-            toast.id = "copy-toast";
-            document.body.appendChild(toast);
-
-            Object.assign(toast.style, {
-                position: "fixed",
-                bottom: "35px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                background: "#4b2e1f",
-                color: "#fff8e9",
-                padding: "13px 24px",
-                borderRadius: "30px",
-                fontSize: "14px",
-                zIndex: "99999",
-                whiteSpace: "nowrap",
-                transition: "opacity 0.3s"
-            });
-        }
-
-        toast.textContent = message;
-        toast.style.opacity = "1";
-
-        clearTimeout(window.copyToastTimer);
-        window.copyToastTimer = setTimeout(() => {
-            toast.style.opacity = "0";
-        }, 2000);
-    };
-
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(accountNumber)
-            .then(() => showToast("✓ Berhasil disalin"))
-            .catch(() => {
-                showToast(
-                    copyFallback()
-                    ? "✓ Berhasil disalin"
-                    : "Gagal menyalin rekening"
-                );
-            });
-    } else {
-        showToast(
-            copyFallback()
-            ? "✓ Berhasil disalin"
-            : "Gagal menyalin rekening"
-        );
-    }
-}
-
-
-</script>
 
 </body>
 </html>
