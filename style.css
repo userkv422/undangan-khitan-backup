@@ -2148,3 +2148,34 @@ html {
     bottom: auto !important;
   }
 }
+
+
+/* KOREKSI: NAIKKAN TOMBOL DARI AREA KAKI KE SEJAJAR LUTUT WAYANG */
+.cover-content > .open-invitation {
+  top: 70% !important;
+  bottom: auto !important;
+}
+.cover-content > .cover-bottom {
+  top: 77% !important;
+  bottom: auto !important;
+}
+@media (max-width: 480px) {
+  .cover-content > .open-invitation {
+    top: 70% !important;
+    bottom: auto !important;
+  }
+  .cover-content > .cover-bottom {
+    top: 77% !important;
+    bottom: auto !important;
+  }
+}
+@media (max-height: 700px) {
+  .cover-content > .open-invitation {
+    top: 70% !important;
+    bottom: auto !important;
+  }
+  .cover-content > .cover-bottom {
+    top: 77% !important;
+    bottom: auto !important;
+  }
+}
