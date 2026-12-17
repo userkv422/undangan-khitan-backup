@@ -1699,3 +1699,155 @@ html {
     font-size: 21px !important;
   }
 }
+
+
+/* TATA LETAK COVER SESUAI ARAHAN: POSISI ELEMEN SAJA */
+.cover {
+  position: relative !important;
+  min-height: 100svh !important;
+  height: 100svh !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+
+.cover-content {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+/* Bismillah sejajar dengan ornamen awan kedua */
+.cover-content > .arabic {
+  position: absolute !important;
+  top: 14% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 90% !important;
+  margin: 0 !important;
+  font-size: clamp(24px, 5.5vw, 32px) !important;
+}
+
+/* Judul dimulai di area awan ketiga */
+.cover-content > .eyebrow {
+  position: absolute !important;
+  top: 31% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 90% !important;
+  margin: 0 !important;
+}
+
+.cover-content > h1 {
+  position: absolute !important;
+  top: 34% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 90% !important;
+  margin: 0 !important;
+  font-size: clamp(48px, 10vw, 62px) !important;
+  line-height: 1.08 !important;
+}
+
+/* Paragraf tetap rata kiri-kanan, dibatasi lebarnya agar turun ke bawah */
+.cover-content > .cover-desc {
+  position: absolute !important;
+  top: 53% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(78%, 300px) !important;
+  max-width: 300px !important;
+  margin: 0 !important;
+  text-align: justify !important;
+  text-align-last: center !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Nama tamu tetap terlihat di bawah paragraf */
+.cover-content > .guest-box {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 19% !important;
+  transform: translateX(-50%) !important;
+  width: min(88%, 330px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Tombol di tengah, dekat area kaki wayang */
+.cover-content > .open-invitation {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 8% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Matur nuwun tepat di bawah tombol */
+.cover-content > .cover-bottom {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 2.5% !important;
+  transform: translateX(-50%) !important;
+  width: 95% !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 480px) {
+  .cover-content > .arabic {
+    top: 13% !important;
+    font-size: 24px !important;
+  }
+
+  .cover-content > .eyebrow {
+    top: 30% !important;
+    font-size: 10px !important;
+  }
+
+  .cover-content > h1 {
+    top: 33% !important;
+    font-size: clamp(45px, 12vw, 54px) !important;
+  }
+
+  .cover-content > .cover-desc {
+    top: 51% !important;
+    width: 76% !important;
+    max-width: 275px !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+  }
+
+  .cover-content > .guest-box {
+    bottom: 19% !important;
+  }
+
+  .cover-content > .open-invitation {
+    bottom: 8% !important;
+  }
+
+  .cover-content > .cover-bottom {
+    bottom: 2.2% !important;
+    font-size: 9px !important;
+  }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .arabic { top: 9% !important; }
+  .cover-content > .eyebrow { top: 25% !important; }
+  .cover-content > h1 { top: 29% !important; }
+  .cover-content > .cover-desc { top: 48% !important; }
+  .cover-content > .guest-box { bottom: 18% !important; }
+  .cover-content > .open-invitation { bottom: 7% !important; }
+  .cover-content > .cover-bottom { bottom: 1.5% !important; }
+}
