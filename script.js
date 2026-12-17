@@ -166,51 +166,69 @@ if (rsvpForm) {
   });
 }
 
-// 8. WISHES + RSVP
-const WISH_STORAGE_KEY = "khitan-rsvp-wishes-v2";
+// 8. WISHES + RSVP (GOOGLE SHEETS)
+const WISH_API_URL = "https://script.google.com/macros/s/AKfycbx-3Z7lu9NqPNPkS_Nxbap5CbYVDz_rNxSHObdWtgcFRI7GlpAWS0KRbU5Zen62Mo8R/exec";
 
-function getWishes() {
-  try {
-    return JSON.parse(localStorage.getItem(WISH_STORAGE_KEY)) || [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function saveWishes(wishes) {
-  try {
-    localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes));
-  } catch (error) {
-    alert("Ucapan belum dapat disimpan di browser ini.");
-  }
-}
-
-function renderWishes() {
+function displayWishes(wishes) {
   const container = document.getElementById("wishes-list");
   if (!container) return;
 
   container.replaceChildren();
 
-  getWishes().forEach((wish) => {
+  wishes.forEach((wish) => {
     const item = document.createElement("div");
     item.className = "wish-item";
 
     const name = document.createElement("strong");
-    name.textContent = wish.name;
+    name.textContent = wish.name || "";
 
     const attendance = document.createElement("p");
-    attendance.textContent = "Konfirmasi: " + wish.attendance;
+    attendance.textContent = "Konfirmasi: " + (wish.attendance || "");
 
     const message = document.createElement("p");
-    message.textContent = wish.message;
+    message.textContent = wish.message || "";
 
     item.append(name, attendance, message);
     container.appendChild(item);
   });
 }
 
+function renderWishes() {
+  const callbackName = "receiveSharedWishes";
+  const previous = document.getElementById("shared-wishes-loader");
+  if (previous) previous.remove();
+
+  window[callbackName] = (wishes) => {
+    displayWishes(Array.isArray(wishes) ? wishes : []);
+    delete window[callbackName];
+    const loader = document.getElementById("shared-wishes-loader");
+    if (loader) loader.remove();
+  };
+
+  const script = document.createElement("script");
+  script.id = "shared-wishes-loader";
+  script.src = WISH_API_URL + "?callback=" + callbackName + "&t=" + Date.now();
+  script.onerror = () => {
+    delete window[callbackName];
+    script.remove();
+    console.error("Ucapan bersama belum dapat dimuat dari Google Sheets.");
+  };
+  document.body.appendChild(script);
+}
+
+async function saveWishToSheet(wish) {
+  await fetch(WISH_API_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(wish)
+  });
+}
+
 if (wishForm) {
-  wishForm.addEventListener("submit", (event) => {
+  wishForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = document.getElementById("wish-name").value.trim();
@@ -222,20 +240,24 @@ if (wishForm) {
       return;
     }
 
-    const wishes = getWishes();
+    const submitButton = wishForm.querySelector('[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
 
-    wishes.unshift({
-      name: name.slice(0, 60),
-      attendance,
-      message: message.slice(0, 500),
-      date: new Date().toISOString()
-    });
+    try {
+      await saveWishToSheet({
+        name: name.slice(0, 60),
+        attendance,
+        message: message.slice(0, 500)
+      });
 
-    saveWishes(wishes.slice(0, 100));
-    renderWishes();
-    wishForm.reset();
-
-    alert("RSVP dan ucapan berhasil ditampilkan. Terima kasih!");
+      wishForm.reset();
+      setTimeout(renderWishes, 1000);
+      alert("Ucapan sudah dikirim. Terima kasih!");
+    } catch (error) {
+      alert("Ucapan belum berhasil dikirim. Silakan coba lagi.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 
   renderWishes();
