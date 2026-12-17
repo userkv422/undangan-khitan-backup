@@ -1820,3 +1820,52 @@ html {
   .cover-content .guest-box { margin-top: 7px !important; padding: 6px 3px !important; }
   .cover-content .open-invitation { margin-top: 8px !important; }
 }
+
+
+/* FIX COVER: beri bidang baca solid agar ornamen kiri/kanan tidak masuk area teks */
+#cover {
+  padding: 24px 10px !important;
+  overflow: hidden !important;
+  background-color: #f5ecd8 !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+
+#cover .cover-content {
+  box-sizing: border-box !important;
+  width: min(94vw, 460px) !important;
+  max-width: 460px !important;
+  flex: 0 1 460px !important;
+  padding: 24px clamp(18px, 5vw, 34px) !important;
+  margin: auto !important;
+  background: #fffaf0 !important;
+  border: 1px solid #b58a4b !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(35, 22, 12, .28) !important;
+  isolation: isolate !important;
+  z-index: 10 !important;
+}
+
+#cover .cover-content > * {
+  max-width: 100% !important;
+}
+
+#cover .cover-content .cover-desc {
+  max-width: 360px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#cover .cover-content .guest-box h3 {
+  overflow-wrap: anywhere !important;
+}
+
+@media (max-width: 480px) {
+  #cover {
+    padding: 16px 8px !important;
+  }
+  #cover .cover-content {
+    width: 94vw !important;
+    padding: 18px 16px !important;
+  }
+}
