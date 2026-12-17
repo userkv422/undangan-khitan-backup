@@ -418,7 +418,7 @@ initReveal();
 setTimeout(() => {
   window.scrollTo(0, 0);
   startAutoScroll();
-}, 1000);
+}, 500);
 }, 500);
 }
 
