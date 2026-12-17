@@ -2079,3 +2079,22 @@ html {
   .cover-content > .guest-box { top: 65% !important; bottom: auto !important; }
   .cover-content > .open-invitation { top: 81% !important; bottom: auto !important; }
 }
+
+
+/* PENYESUAIAN KECIL: NAIKKAN HANYA KEPADA YTH */
+.cover-content > .guest-box {
+  top: 63% !important;
+  bottom: auto !important;
+}
+@media (max-width: 480px) {
+  .cover-content > .guest-box {
+    top: 63% !important;
+    bottom: auto !important;
+  }
+}
+@media (max-height: 700px) {
+  .cover-content > .guest-box {
+    top: 63% !important;
+    bottom: auto !important;
+  }
+}
