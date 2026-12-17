@@ -363,7 +363,7 @@ async function copyAccountNumber() {
 
     button.textContent = "✓ Berhasil Disalin!";
   } catch (error) {
-    window.prompt("Salin nomor rekening berikut:", accountNumber);
+    showNotice("Salin nomor rekening", "Tekan dan tahan nomor berikut untuk menyalin: " + accountNumber);
   }
 
   setTimeout(() => {
@@ -501,7 +501,7 @@ async function copyBankAccount(accountNumber, button) {
       setTimeout(() => { button.textContent = originalText; }, 2500);
     }
     if (!success) {
-      window.prompt("Silakan salin nomor rekening berikut:", accountNumber);
+      showNotice("Salin nomor rekening", "Tekan dan tahan nomor berikut untuk menyalin: " + accountNumber);
     }
   };
 
