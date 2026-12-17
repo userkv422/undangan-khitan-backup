@@ -812,7 +812,7 @@ body {
     overflow: hidden;
 
     background-color: #f5ecd8 !important;
-    background-image: url("background-wayang.webp") !important;
+    background-image: url("./Latar Wayang Jawa Ornamen Emas (1).png") !important;
     background-position: center center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
@@ -1259,7 +1259,7 @@ html {
     padding: 35px 22px;
 
     background:
-        url("./background-wayang.webp")
+        url("./Latar Wayang Jawa Ornamen Emas (1).png")
         center center / 100% 100% no-repeat !important;
 
     overflow: hidden;
@@ -1410,7 +1410,7 @@ html {
 
     background:
         #f5ecd8
-        url("./background-wayang.webp")
+        url("./Latar Wayang Jawa Ornamen Emas (1).png")
         center center / 100% 100% no-repeat !important;
 }
 
