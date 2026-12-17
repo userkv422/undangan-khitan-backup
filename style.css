@@ -1425,3 +1425,31 @@ html {
         padding: 15px 27px;
     }
 }
+/* BACKGROUND WAYANG MILIK SENDIRI */
+.cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #f5ecd8 !important;
+    background-image: url("./background-wayang.webp") !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+.cover::before,
+.cover::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hilangkan motif kawung buatan pada halaman cover */
+.cover {
+    background-color: #f5ecd8 !important;
+}
