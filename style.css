@@ -1983,3 +1983,21 @@ html {
   .cover-content > .open-invitation { bottom: 59% !important; }
   .cover-content > .cover-bottom { bottom: 54% !important; }
 }
+
+
+/* TURUNKAN 17% DARI POSISI TERAKHIR */
+.cover-content > .guest-box { bottom: 52% !important; }
+.cover-content > .open-invitation { bottom: 43% !important; }
+.cover-content > .cover-bottom { bottom: 38.5% !important; }
+
+@media (max-width: 480px) {
+  .cover-content > .guest-box { bottom: 52% !important; }
+  .cover-content > .open-invitation { bottom: 43% !important; }
+  .cover-content > .cover-bottom { bottom: 38.5% !important; }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .guest-box { bottom: 50% !important; }
+  .cover-content > .open-invitation { bottom: 42% !important; }
+  .cover-content > .cover-bottom { bottom: 37% !important; }
+}
