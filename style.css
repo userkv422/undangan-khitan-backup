@@ -2019,3 +2019,21 @@ html {
   .cover-content > .open-invitation { top: 58% !important; bottom: auto !important; }
   .cover-content > .cover-bottom { top: 63% !important; bottom: auto !important; }
 }
+
+
+/* KEMBALIKAN POSISI SEBELUM NAIK 10% */
+.cover-content > .guest-box { top: auto !important; bottom: 29% !important; }
+.cover-content > .open-invitation { top: auto !important; bottom: 20% !important; }
+.cover-content > .cover-bottom { top: auto !important; bottom: 15.5% !important; }
+
+@media (max-width: 480px) {
+  .cover-content > .guest-box { top: auto !important; bottom: 29% !important; }
+  .cover-content > .open-invitation { top: auto !important; bottom: 20% !important; }
+  .cover-content > .cover-bottom { top: auto !important; bottom: 15.5% !important; }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .guest-box { top: auto !important; bottom: 27% !important; }
+  .cover-content > .open-invitation { top: auto !important; bottom: 19% !important; }
+  .cover-content > .cover-bottom { top: auto !important; bottom: 14% !important; }
+}
