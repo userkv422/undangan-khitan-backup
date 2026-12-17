@@ -799,71 +799,43 @@ body {
   background-size: 75px 75px;
 }
 
-/* Cover: bidang dasar */
+
+/* COVER - BACKGROUND WAYANG ASLI */
 .cover {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #493629 !important;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 22px;
+    overflow: hidden;
+
+    background-color: #f5ecd8 !important;
+    background-image: url("./background-wayang.webp") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
 }
 
-/* Layer batik - file batik-cover.jpg berada di root */
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  background-image: url("./batik-cover.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.22;
-  filter: blur(2px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Satu gunungan besar di tengah cover */
+/* Hilangkan lapisan batik dan gunungan */
+.cover::before,
 .cover::after {
-  content: "";
-  position: absolute;
-  width: min(85%, 420px);
-  height: 72%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(201, 164, 97, 0.08);
-  border: 1px solid rgba(201, 164, 97, 0.18);
-  clip-path: polygon(
-    50% 0%,
-    57% 8%,
-    64% 18%,
-    70% 26%,
-    79% 36%,
-    86% 49%,
-    92% 66%,
-    100% 100%,
-    0% 100%,
-    8% 66%,
-    14% 49%,
-    21% 36%,
-    30% 26%,
-    36% 18%,
-    43% 8%
-  );
-  pointer-events: none;
-  z-index: 1;
+    content: none !important;
+    display: none !important;
 }
 
-/* Isi cover di atas lapisan batik dan gunungan */
+/* Tulisan tetap di atas background */
 .cover-content {
-  position: relative;
-  z-index: 2;
+    position: relative;
+    z-index: 2;
 }
 
-/* Bingkai cover di atas dekorasi */
+/* Hilangkan bingkai lama */
 .cover-frame {
-  z-index: 3;
+    display: none !important;
 }
+
 
 /* =========================================
    ACCESSIBILITY - REDUCED MOTION
