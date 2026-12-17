@@ -2001,3 +2001,21 @@ html {
   .cover-content > .open-invitation { bottom: 42% !important; }
   .cover-content > .cover-bottom { bottom: 37% !important; }
 }
+
+
+/* KOREKSI POSISI: GUNAKAN TOP AGAR ARAH TURUN JELAS */
+.cover-content > .guest-box { top: 48% !important; bottom: auto !important; }
+.cover-content > .open-invitation { top: 57% !important; bottom: auto !important; }
+.cover-content > .cover-bottom { top: 61.5% !important; bottom: auto !important; }
+
+@media (max-width: 480px) {
+  .cover-content > .guest-box { top: 48% !important; bottom: auto !important; }
+  .cover-content > .open-invitation { top: 57% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 61.5% !important; bottom: auto !important; }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .guest-box { top: 50% !important; bottom: auto !important; }
+  .cover-content > .open-invitation { top: 58% !important; bottom: auto !important; }
+  .cover-content > .cover-bottom { top: 63% !important; bottom: auto !important; }
+}
