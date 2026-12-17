@@ -135,6 +135,38 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// NOTIFIKASI HALUS
+function showNotice(title, message) {
+  const oldNotice = document.getElementById("site-notice");
+  if (oldNotice) oldNotice.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "site-notice";
+  overlay.className = "site-notice-overlay";
+  overlay.innerHTML = `
+    <div class="site-notice-card" role="dialog" aria-modal="true" aria-labelledby="site-notice-title">
+      <div class="site-notice-ornament" aria-hidden="true">✦</div>
+      <h3 id="site-notice-title"></h3>
+      <p class="site-notice-message"></p>
+      <button type="button" class="site-notice-button">Mengerti</button>
+    </div>
+  `;
+  overlay.querySelector("#site-notice-title").textContent = title;
+  overlay.querySelector(".site-notice-message").textContent = message;
+
+  const closeNotice = () => {
+    overlay.classList.remove("is-visible");
+    setTimeout(() => overlay.remove(), 220);
+  };
+  overlay.querySelector(".site-notice-button").addEventListener("click", closeNotice);
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeNotice();
+  });
+
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => overlay.classList.add("is-visible"));
+}
+
 // 7. RSVP WHATSAPP (OPTIONAL)
 if (rsvpForm) {
   rsvpForm.addEventListener("submit", event => {
@@ -145,7 +177,7 @@ if (rsvpForm) {
     const count = document.getElementById("rsvp-count")?.value;
 
     if (!name || !status) {
-      alert("Mohon lengkapi formulir RSVP.");
+      showNotice("Mohon lengkapi data", "Silakan isi nama dan konfirmasi kehadiran terlebih dahulu.");
       return;
     }
 
@@ -163,6 +195,7 @@ if (rsvpForm) {
       `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    showNotice("Terima kasih!", "Konfirmasi kehadiran akan dilanjutkan melalui WhatsApp.");
   });
 }
 
@@ -236,7 +269,7 @@ if (wishForm) {
     const message = document.getElementById("wish-message").value.trim();
 
     if (!name || !attendance || !message) {
-      alert("Mohon lengkapi nama, konfirmasi kehadiran, dan ucapan.");
+      showNotice("Mohon lengkapi data", "Silakan isi nama, konfirmasi kehadiran, dan ucapan terlebih dahulu.");
       return;
     }
 
@@ -252,9 +285,9 @@ if (wishForm) {
 
       wishForm.reset();
       setTimeout(renderWishes, 1000);
-      alert("Ucapan sudah dikirim. Terima kasih!");
+      showNotice("Terima kasih!", "Ucapan dan konfirmasi kehadiran kamu sudah kami terima.");
     } catch (error) {
-      alert("Ucapan belum berhasil dikirim. Silakan coba lagi.");
+      showNotice("Belum berhasil terkirim", "Silakan periksa koneksi internet dan coba kirim kembali.");
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
