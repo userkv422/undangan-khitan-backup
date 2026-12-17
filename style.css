@@ -1947,3 +1947,21 @@ html {
   .cover-content > .open-invitation { bottom: 19% !important; }
   .cover-content > .cover-bottom { bottom: 14% !important; }
 }
+
+
+/* NAIKKAN LAGI 10%: KEPADA YTH., TOMBOL, DAN MATUR NUWUN */
+.cover-content > .guest-box { bottom: 39% !important; }
+.cover-content > .open-invitation { bottom: 30% !important; }
+.cover-content > .cover-bottom { bottom: 25.5% !important; }
+
+@media (max-width: 480px) {
+  .cover-content > .guest-box { bottom: 39% !important; }
+  .cover-content > .open-invitation { bottom: 30% !important; }
+  .cover-content > .cover-bottom { bottom: 25.5% !important; }
+}
+
+@media (max-height: 700px) {
+  .cover-content > .guest-box { bottom: 37% !important; }
+  .cover-content > .open-invitation { bottom: 29% !important; }
+  .cover-content > .cover-bottom { bottom: 24% !important; }
+}
