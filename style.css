@@ -1428,3 +1428,137 @@ html {
 .cover-frame {
     display: none !important;
 }
+
+
+/* =====================================
+   COVER - RAPAPIKAN TEKS & POSISI TENGAH
+   ===================================== */
+.cover {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 28px 18px !important;
+}
+
+.cover-content {
+  width: min(100%, 410px) !important;
+  margin: auto !important;
+  padding: clamp(18px, 4vw, 28px) clamp(16px, 5vw, 30px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: rgba(255, 248, 231, 0.84) !important;
+  border: 1px solid rgba(158, 115, 52, 0.58) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 35px rgba(54, 33, 13, 0.18) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  gap: 0 !important;
+}
+
+.cover-content .arabic {
+  margin: 0 0 10px !important;
+  font-size: clamp(21px, 5.5vw, 30px) !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+
+.cover-content .eyebrow {
+  margin: 0 !important;
+  font-size: clamp(9px, 2.6vw, 11px) !important;
+  line-height: 1.8 !important;
+  letter-spacing: 2.5px !important;
+  text-align: center !important;
+}
+
+.cover h1 {
+  width: 100%;
+  margin: 12px 0 !important;
+  font-size: clamp(38px, 10vw, 58px) !important;
+  line-height: 1.08 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+
+.cover .cover-desc {
+  width: 100%;
+  max-width: 340px !important;
+  margin: 0 auto !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  text-align: center !important;
+}
+
+.cover .guest-box {
+  width: 100%;
+  margin: 15px 0 0 !important;
+  padding: 12px 4px !important;
+  text-align: center !important;
+}
+
+.cover .guest-box span {
+  display: block;
+  line-height: 1.6;
+}
+
+.cover .guest-box h3 {
+  margin: 6px 0 0 !important;
+  font-size: clamp(17px, 4.5vw, 21px) !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+
+.cover .open-invitation {
+  margin: 15px auto 0 !important;
+  max-width: 100%;
+  padding: 13px 24px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+
+.cover .cover-bottom {
+  margin: 12px 0 0 !important;
+  font-size: 10px !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 480px) {
+  .cover {
+    padding: 18px 14px !important;
+  }
+
+  .cover-content {
+    width: min(100%, 370px) !important;
+    padding: 17px 15px !important;
+    border-radius: 12px !important;
+  }
+
+  .cover h1 {
+    font-size: clamp(36px, 10vw, 46px) !important;
+    margin: 9px 0 !important;
+  }
+
+  .cover .cover-desc {
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+  }
+
+  .cover .guest-box {
+    margin-top: 11px !important;
+    padding: 9px 3px !important;
+  }
+
+  .cover .open-invitation {
+    margin-top: 12px !important;
+    padding: 12px 20px !important;
+  }
+
+  .cover .cover-bottom {
+    margin-top: 9px !important;
+    font-size: 9px !important;
+  }
+}
