@@ -2098,3 +2098,22 @@ html {
     bottom: auto !important;
   }
 }
+
+
+/* POSISI KEPADA YTH SEJAJAR LENGAN WAYANG, TEPAT DI BAWAH PARAGRAF */
+.cover-content > .guest-box {
+  top: 60% !important;
+  bottom: auto !important;
+}
+@media (max-width: 480px) {
+  .cover-content > .guest-box {
+    top: 60% !important;
+    bottom: auto !important;
+  }
+}
+@media (max-height: 700px) {
+  .cover-content > .guest-box {
+    top: 60% !important;
+    bottom: auto !important;
+  }
+}
